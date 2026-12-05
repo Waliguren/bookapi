@@ -5,7 +5,7 @@ pipeline {
         stage ('Compile Stage') {
             steps {
                 withMaven(maven : 'maven_3_8_6') {
-                    bat 'mvn clean compile'
+                    sh 'mvn clean compile'
                 }
             }
         }
@@ -13,7 +13,7 @@ pipeline {
         stage ('Testing Stage') {
             steps {
                 withMaven(maven : 'maven_3_8_6') {
-                    bat 'mvn test'
+                    sh 'mvn test'
                 }
             }
         }
@@ -21,10 +21,10 @@ pipeline {
         stage ('Deployment Stage') {
             steps {
                 withMaven(maven : 'maven_3_8_6') {
-                     bat 'mvn tomcat7:undeploy'
+                     sh 'mvn tomcat7:undeploy'
                 }
                 withMaven(maven : 'maven_3_8_6') {
-                     bat 'mvn tomcat7:deploy'
+                     sh 'mvn tomcat7:deploy'
                 }
             }
         }
