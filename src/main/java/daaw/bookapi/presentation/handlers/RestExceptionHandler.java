@@ -6,7 +6,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import daaw.bookapi.application.exceptions.BookNotFoundException;
-import daaw.bookapi.application.exceptions.InvalidCredentialsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import java.util.stream.Collectors;
 
@@ -36,9 +35,5 @@ handleBookNotFound(BookNotFoundException ex) {
                 .body(message);
     }
 
-    @ExceptionHandler(InvalidCredentialsException.class)
-    public ResponseEntity<String> handleInvalidCredentials(InvalidCredentialsException ex) {
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(ex.getMessage());
-    }
 
 }
